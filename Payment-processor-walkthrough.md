@@ -68,7 +68,8 @@ Note: we recommend you run a dedicated *fountain* if you are planning to activat
 The recommended monitoring method is via the *backend API blockchain endpoint* (`/bc`). Alternatives method are the *backend API network endpoint* or the *Mojo CLI*.
 
 Request:`http://backendapi/bc/balance/[WOTS address (tag or not)]`
-Response:
+<br>
+Response:  
 ```
 {
   "block": {
@@ -83,9 +84,10 @@ Response:
 }
 ```
 
-Tag can be monitored via the `resolve` endpoint.
-Request:`http://backendapi/bc/resolve/c0ffeec0ffeec0ffeec0ffee`
-Response:
+Tag can be monitored via the `resolve` endpoint.  
+<br>
+Request:`http://backendapi/bc/resolve/c0ffeec0ffeec0ffeec0ffee`  
+Response:  
 ```
 {
   "block": {
