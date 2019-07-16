@@ -1,17 +1,17 @@
 ##### Tools
-The majority of the Mochimo tools are developed in Java. This allow a cross-plateform support and server side finetunning. We recommend to use the latest version of Java.
+The majority of the Mochimo tools are developed in Java. This allows for cross-platform support and server side finetuning. We recommend using the latest version of Java.
 
-###### Mojo wallet
+###### Mojo Wallet
 
-The *Mojo CLI* features can be explored with the standard `help` flag:
+*Mojo CLI* features can be explored with the standard `help` flag:
 <br>
 `java -jar mojo.jar -h`
 
-To get info about a command also use the standard `help` flag:
+Command information is also available via the standard `help` flag:
 <br>
 `java -jar mojo.jar [command] -h`
 <br>
-example: `java -jar mojo.jar wots -h`
+>example: `java -jar mojo.jar wots -h`
 
 ###### Backend API
 The *backend API* features can be explored with the standard `help` flag:
@@ -19,32 +19,35 @@ The *backend API* features can be explored with the standard `help` flag:
 `java -jar api.jar -h`
 
 Endpoints:
-- `/net/balance/[WOTS]` -> balance of the address from the network
-- `/net/resolve/[tag]` -> resolve the address attached to the tag from the network
-- `/net/nodes` -> all network nodes 
-- `/net/chains` -> all chain/subnetwork
-- `/net/chain` -> main chain/subnetwork
 
-- `/bc/balance/[WOTS]` -> balance of the address from the local blochain
-- `/bc/resolve/[tag]` -> resolve the address attached to the tag from the blockchain
-- `/bc/block/[block number]` -> details of the block
-- `/bc/raw/[block number]` -> download block
+| Endpoint                   | Description                                                                                                                                                    |
+|----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `/net/balance/[WOTS]`      | balance of the address from the network                                                                                                                        |
+| `/net/resolve/[tag]`       | resolve the address attached to the tag from the network                                                                                                       |
+| `/net/nodes`               | all network nodes                                                                                                                                              |
+| `/net/chains`              | all chains/subnetworks                                                                                                                                           |
+| `/net/chain`               | main chain/subnetwork                                                                                                                                          |
+|                            |                                                                                                                                                                |
+| `/bc/balance/[WOTS]`       | balance of the address from the local blockchain                                                                                                                 |
+| `/bc/resolve/[tag]`        | resolve the address attached to the tag from the blockchain                                                                                                    |
+| `/bc/block/[block number]` | details of the block                                                                                                                                           |
+| `/bc/raw/[block number]`   | download block                                                                                                                                                 |
+|                            |                                                                                                                                                                |
+| `/balance/[WOTS]`          | balance of the address from network and local blockchain                                                                                                       |
+| `/resolve/[tag]`           | resolve the address attached to the tag from network and local blockchain                                                                                      |
+|                            |                                                                                                                                                                |
+| `/push`                    | push a transaction to the network. `POST {"transaction": [base64 encoded transaction], "recipients": [number of nodes to send the transaction to (optional)]}` |
 
-- `/balance/[WOTS]` -> balance of the address from network and local blockchain
-- `/resolve/[tag]` -> resolve the address attached to the tag from network and local blockchain
 
-- `/push` -> push a transaction to the network. `POST {"transaction": [base64 encoded transaction], "recipients": [number of nodes to send the transaction to (optional)]}`
-
-
-##### Generates deterministic WOTS addresses
-Deteministic WOTS address can be generated with the `wots` command:
+##### Generate a deterministic WOTS addresses
+A deteministic WOTS address can be generated with the `wots` command:
 <br>
 `java -jar mojo.jar wots --index 0 --count 100 --mnemonic-words "word1 word2 word 3" mywots.json`
 <br>
-The above will generate 100 WOTS/secret pair from index 0 to 99 using the `mnemonic-words` as seed and store them into `mywots.json`
+The above will generate 100 WOTS/secret pairs from index 0 to 99 using the `mnemonic-words` as a seed and store them in `mywots.json`
 
 ##### Tag a WOTS address
-WOTS address are *One-Time-Signature*. Signing more than one transaction with the same WOTS can compromise the security of the address. Mochimo is using an abstraction layer that simplify this process by allowing the use of another address called *tag* on top of the WOTS. In the Mochimo protocol, a WOTS address is 2208 bytes where the last 12 can be used to carry a *tag*. Even though the WOTS address must only be used once, the *tag* can be reused indefinitely. In order to do so, the *tag* is carried over from the *source* WOTS to an unused *change* WOTS every time a transaction is made. From the user point of view, the *tag* is his/her Mochimo address and it never changes.  
+WOTS addresses are a *One-Time Signature*. Signing more than one transaction with the same WOTS can compromise the security of the address. Mochimo uses an abstraction layer that simplifies this process by allowing the use of another address called a *tag* on top of the WOTS. In the Mochimo protocol, a WOTS address is 2208 bytes where the last 12 can be used to carry a *tag*. Even though the WOTS address must only be used once, the *tag* can be reused indefinitely. In order to do so, the *tag* is carried over from the *source* WOTS to an unused *change* WOTS every time a transaction occurs. From the user's point of view, the *tag* is their Mochimo address and it never changes.  
 <br>
 Untagged WOTS: 
 <br>
@@ -55,21 +58,21 @@ tag `014ac3ae580a105f942d212b` WOTS:
 `3e3a699ced1eb77b201f32ec43ed02de67125c7eb2de45b12e4d4c624c0d5cc2fcddbc07ab670895e547393186ff8226ed52deb61d93f32da352400ac37ef25f7fcd0ed4fabd73318f2e48973ddb97027eefe154b9fe0f1b6f82e55693b534c6f1cedbfeed9a4bd2bbe61842c622d155f51dae69e372f3a5fa177ac64a69630cfbbeb734ca10d51b2cffb6b886845e8eec3f459620512ca7da54bc80e25c9499fcf4135c5461290c7f58f88ba85516d518a5389fd5a0cdc2353f2d3ac9c1251550da0f9b7f05afa19a87c76c248fa00e60a6b06f6490b28222d9f5ce58fd28eb0904492cb55591bf577c9d1e4d94b1b654dfc36d5c1bd66f86e153c4ed07b883af30da0351532e3c4d39130b29ec70f1ffa3673331f700006daf30df3153ec25380cdf91ff3ebc5c2661b04f37a8aa906e4b272449709dd4c2dc1aeaf4ed00168db0f7d52b9cd422baa2e09bb3eb52ad20fa48e795f7a02020a50d191fede108bc87b8ac5df6423bf17ed77793c2222f1654dcc42dc2cc74c7294a29e4127ff2589710d2fc2fb9b21e146076efd065a89558b55d0f8710d9a7275c56d7973608378c61feb0c4513e795bc5949149167b5c7324a43d76e048b06fc2e9fb8aed99dac017f3400d25da6462114726acf6acfb51d50b57758cb3e7106ae7957bb47d2bc4835ec128a6a0f38f536bc655bb87119d849a8b80a927a91adf75186fdae64a7e76e9a09953beee144a00d0e0b722e907ba7dd5c71b5c2b345d51c93a8252304a5ae5c760ea985c51f67e0feefe086274211a3f28713a3067e9ca30f6e0e4ed656b6b579d0609d537db6b8a4315de32a0f81a68c766e4f436e47c08554b9ffe4e10021f8e08b8694bdf6fcb26eec10141043567ce8cbbd57053bea00a5eaaa32a58dd6ab12ab1322d8fd92741ea14c6acef9a0d921312ff25d44b2956f2d911ef6a69b3e2abba3f07ce25c1ed822fb42b9b6b41da42652c183b1348bde0dacb0a779b501e7fe17b68bcfe32d39dea9e9bfcbfd2873e3cb4f4ee93e3af245f6a0a88a03a546e7788069069508f8668120a72d9886bc5ac579b959c40f06ca4dc885492b478c1ae634636dbac7a7b5a6df84cf35cfee5d5a547f378514fc3f5a05c3bab923a8653c9971eb14fbef622e06648881a88816d2f9770380c11f27886ad8561681b6bded09ba683b3f5b270601fea57d6b0012533ca87181424c1102e9ab41e76497119af2eed979db2728774fca8d8fb46d5f65c068120b2df7096ae64a535950ed35ecd7e25eb56304fefd9ab6e075fc66f1a73b8370b62d40dedd7075695d879fba9e52a9109b34e70d660c14d4ced3ea4489575917aca0c47f739f1daebea3a8d34114f764082ecd44ed88e41f6e65af21667f80d4027a101ac392d0c9f12cfd7960ae4fb8d67d64db6e78b0ad5673bf0c1b0cff74693bb0b9dd2e425ef1dd69c6c1f1bf9e779e6d6d53eb5f068914bdde51734d88ddcd6198867d83cc4439dc4a9f039cd22f10727997e54e1c73e7490f3d3b971d3dad5b618120d97e099a4dd717776eab8ffbcb5f9f97e90bef3ff6ee74cc522a035c2245301ed34defee78ecef2b03e0568be733eaf8003055d99a09f399856bd9b159365db951d9a10218d67cef5a2c63d1025b6904a22bfa4150b27e1186537ab7153c0d867561f5d3b50b5f39b1df791102c2362efbae742560525544ae3ea32a81e9cfe1aaa71b95ddf1787d75cb5bfe064badea0ef570cb9d4d513609bd930c38651a74d6d589d45f9c4422ff21be05e3fdfe75a2c5558b4aaa3a89f511b4555bd136bddcd0f873fa611c57d1c9fa148efbf38342505ff06c1bd564ff6b30dc3cf9de1c8a88e4cc72d1db2b8a488aa06a87b61e21f1cc1464b0797b12eafc9085f4e1484ada76a2f70cdd6933a771749b5fefa1af85a1f82cead8ae69d8e4aa685804a13f28a9eb68a0ee81b1f58ffdbaec322d94e56cba497770da24573074899257b0320de3742bfa6c66d2d89558caad2e076dff8eb66edbf5920f75fc975ce0bac76ee414ad2689cf8c0d304ebe8d5850959b8f4344ef4da676aec6ca0bb6877edf45fee3c7f3c45af6d3ecd690302df0c90aa091a5037ef0b9ed2cff31c684f4657897a27a6ee15bb58794f8e1713f2af9f36fd3523d87bc595149cb42466fdb4ddd178f91bdbcb0624ca081222b3e9ee009472c71161c8cb15dafb49dd9b9cd42133d0c29e4b159a6df2cc9f860339c915cb6a6faf3c4b571cb62fd24fbb479f13c7a1331a66fc195f31baef1e14cf71207b6a0fa72459b2b18f7820742da6053a7389a585b32acf40f654d1b538ac81b99a0b02458e402037fb400023c2ad49e880c96cfef863acf7d460f820108ab96fea3ec25edc6b9a368be4b99ae50f983548b0bf6ab138e19fdf55d9300bc3b803a9bb1b569c351fa296eaf4d2bc2bdbfd084bac840f472a6a12511ecde6bda0207cdc2a19ff7c9aa20e4d72f7065a3e6ffcd6a8cf12af90f138f51460c28f5c2de1b736933ec580e76de2f0bd6d2c59ea81bf105b21165e3d91ec9b70e9dd7ff1d1edeb63a36112728441bf3555acc8fefc166040a2c7ed47a778fe76e54bf55bf391350b220204f43a518fbb0a98a38a4263b2b7c7e11b52074d739c34ad1598e9ac3d939287b8869036ebb689bff8402f9484fa6772c917a9bf83eda0e1feca8f6cded4bf9c99d07eef14679fc0fdbc7b43d5c27c18ac2b9f29f94fb5874859f98907a4f4f33b8929c16f5da49a543d188099a104a53033b0ee2c79ea93829158e5eea18846644dfd37a54fecb63453e05f32d65bde364b839c4ff881b7896af2b84389647279d52dfb43eedff902fa9711d1693415fbc46c149a6eb8cc4350212f5d234dc3b15f76b1009ecb95938b4b4bbd2c82215f429bceaa073beca38262ecd02f1049e61c52153b8409e08b6f235bfe5af53df519545a9719b28f8b743f7e144a822bd6b10ac9fbf9d626514b6c959da6862e16df0b8f0ea2d18eb811a153faa424f3224d2bdc6d8d0b47d2fc467c03a53cf554d341e835ca65c3a53142ca579b409093e8e2d8cfab97049835c260dccc456eae3e5e1e01c91ba84bf6744f014ac3ae580a105f942d212b`
 <br>
 <br>
-Note: the last 12 bytes of a non tagged address are `420000000e00000001000000`
+*Note*: the last 12 bytes of a non-tagged address are `420000000e00000001000000`
 <br>
 <br>
-A *tag* needs to be activated through a special transaction. It is recommended to use a *fountain* service to activate a new tag. Send a HTTP request to the *fountain* and the tag will be activated after a few blocks. A small amount of MCM will be sent to the tagged address uppon activation.
+A *tag* needs to be activated through a special transaction. It is recommended to use a *fountain* service to activate a new tag. Send an HTTP request to the *fountain* and the tag will be activated after a few blocks. A small amount of MCM will be sent to the tagged address uppon activation.
 
 `http://mochimofountain/fund/[tagged WOTS address]`
 
-Note: we recommend you run a dedicated *fountain* if you are planning to activate a large quantity of tags
+*Note*: we recommend you run a dedicated *fountain* if you are planning to activate a large quantity of tags
 
 ##### Monitor addresses
-The recommended monitoring method is via the *backend API blockchain endpoint* (`/bc`). Alternatives method are the *backend API network endpoint* or the *Mojo CLI*.
+The recommended monitoring method is via the *backend API blockchain endpoint* (`/bc`). Alternative methods are the *backend API network endpoint* or the *Mojo CLI*.
 
-Request:`http://backendapi/bc/balance/[WOTS address (tag or not)]`
+**Request**:`http://backendapi/bc/balance/[WOTS address (tag or not)]`
 <br>
-Response:  
+**Response**:  
 ```
 {
   "block": {
@@ -84,10 +87,10 @@ Response:
 }
 ```
 
-Tag can be monitored via the `resolve` endpoint.  
+The tag can be monitored via the `resolve` endpoint.  
 <br>
-Request:`http://backendapi/bc/resolve/c0ffeec0ffeec0ffeec0ffee`  
-Response:  
+**Request**:`http://backendapi/bc/resolve/c0ffeec0ffeec0ffeec0ffee`  
+**Response**:  
 ```
 {
   "block": {
@@ -117,10 +120,10 @@ java -jar mojo.jar sign \
 1000 \
 mytransaction.tx
 ```
-Note: `source` and `change` WOTS both carry the same tag `014ac3ae580a105f942d212b`
+*Note*: `source` and `change` WOTS both carry the same tag `014ac3ae580a105f942d212b`
 
 ##### Push transaction
-Push of transaction to the network can be done via *backend API* or *Mojo CLI*
+Pushing transactions to the network can be done via the *backend API* or *Mojo CLI*
 ###### API
 POST `http://backendapi/push`:
 ```
@@ -132,4 +135,3 @@ POST `http://backendapi/push`:
 where `recipient` is the number of nodes to send the transaction to (optional).
 ###### Mojo CLI
 `java -jar mojo.jar push --network-nodes "34.94.69.50;35.246.31.140;34.87.39.69" mytransaction.tx`
-
