@@ -39,7 +39,7 @@ Endpoints:
 | `/push`                    | push a transaction to the network. `POST {"transaction": [base64 encoded transaction], "recipients": [number of nodes to send the transaction to (optional)]}` |
 
 
-##### Generate a deterministic WOTS addresses
+##### Generate deterministic WOTS addresses
 A deteministic WOTS address can be generated with the `wots` command:
 <br>
 `java -jar mojo.jar wots --index 0 --count 100 --mnemonic-words "word1 word2 word 3" mywots.json`
